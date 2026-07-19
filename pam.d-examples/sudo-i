@@ -1,0 +1,15 @@
+# Example: relevant excerpt of /etc/pam.d/sudo-i
+#
+# IMPORTANT: `sudo -i` uses a SEPARATE PAM service ("sudo-i"), not "sudo".
+# Editing /etc/pam.d/sudo alone has NO effect on `sudo -i`.
+# You must add the same line here too.
+#
+# Proof it's a separate service: after enabling howdy, check
+#   sudo tail -f /var/log/auth.log
+# while running `sudo -i` vs plain `sudo <cmd>` — the session lines will
+# say "pam_unix(sudo-i:session)" vs "pam_unix(sudo:session)" respectively.
+
+auth sufficient /usr/local/lib/x86_64-linux-gnu/security/pam_howdy.so
+@include common-auth
+@include common-account
+@include common-session-noninteractive

@@ -1,0 +1,13 @@
+# Example: relevant excerpt of /etc/pam.d/sudo
+# Insert the howdy line directly ABOVE "@include common-auth".
+# Adjust the .so path if your install prefix differs (see README).
+
+#%PAM-1.0
+
+session    required   pam_env.so readenv=1 user_readenv=0
+session    required   pam_env.so readenv=1 envfile=/etc/default/locale user_readenv=0
+
+auth sufficient /usr/local/lib/x86_64-linux-gnu/security/pam_howdy.so
+@include common-auth
+@include common-account
+@include common-session-noninteractive

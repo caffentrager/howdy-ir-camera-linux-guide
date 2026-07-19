@@ -1,0 +1,14 @@
+# Example: relevant excerpt of /etc/pam.d/su-l
+#
+# IMPORTANT: `su -` / `su -l` uses a SEPARATE PAM service ("su-l"), not "su".
+# Debian/Ubuntu's stock su-l uses `auth include su`, which SHOULD pull in
+# whatever you added to /etc/pam.d/su — but in practice this was unreliable
+# (see README "Known limitation: su / su-l"). Adding the line directly here
+# is more reliable than relying on the `include` mechanism.
+
+auth		sufficient	/usr/local/lib/x86_64-linux-gnu/security/pam_howdy.so
+auth		include		su
+account		include		su
+password	include		su
+session		optional	pam_keyinit.so force revoke
+session		include		su

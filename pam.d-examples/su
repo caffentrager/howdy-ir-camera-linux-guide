@@ -1,0 +1,14 @@
+# Example: relevant excerpt of /etc/pam.d/su
+# Insert the howdy line directly ABOVE "@include common-auth".
+# Position relative to the earlier `session` lines does not matter —
+# PAM builds the `auth` stack from all `auth`-type lines in file order,
+# independent of interleaved `session` lines.
+
+auth       sufficient pam_rootok.so
+
+# ... (unchanged session lines omitted for brevity) ...
+
+auth sufficient /usr/local/lib/x86_64-linux-gnu/security/pam_howdy.so
+@include common-auth
+@include common-account
+@include common-session
